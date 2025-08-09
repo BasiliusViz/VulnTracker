@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Команды — VulnTracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="mb-0">Команды</h1>
+      <a class="btn btn-outline-primary" href="{{ url_for('dashboard') }}">Дашборд</a>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <form method="post" class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">Название</label>
+            <input class="form-control" name="name" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Описание</label>
+            <input class="form-control" name="description" />
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-success w-100" type="submit">Создать</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th style="width: 80px;">ID</th>
+              <th>Название</th>
+              <th>Описание</th>
+              <th style="width: 200px;">Создано</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in teams %}
+            <tr>
+              <td>{{ t.id }}</td>
+              <td>{{ t.name }}</td>
+              <td>{{ t.description }}</td>
+              <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-4">Нет команд</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
+
